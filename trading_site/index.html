@@ -3,99 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hybrid Trader - Trading Education platform</title>
+    <title>Hybrid Trader — Trading Education Platform</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Google Fonts -->
-      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-<!--navigation bar-->>
-<nav class="navbar">
+<!-- ── NAVBAR ─────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
     <div class="nav-container">
-        <h1>Hybrid Trader</h1>
-        <ul>
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">HT</span>
+            <span class="logo-text">Hybrid Trader</span>
+        </a>
+        <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#courses">Courses</a></li>
+            <li><a href="courses.html">Courses</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+        <a href="courses.html" class="btn btn-nav">Start Learning</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
     </div>
 </nav>
 
-<!--hero section-->
+<!-- ── HERO ───────────────────────────────────────────────────── -->
 <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+
     <div class="hero-content">
-        <h1>Welcome to Hybrid Trader</h1>
-        <p>Your ultimate destination for trading education and resources.</p>
-        <a href="#courses" class="btn">Explore Courses</a>
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Live cohort now enrolling
+        </div>
+        <h1 class="hero-title">
+            Master the Markets.<br>
+            <em>Trade with Precision.</em>
+        </h1>
+        <p class="hero-desc">
+            Hybrid Trader gives you institutional-grade trading education — from chart reading to live strategy execution — built for serious learners in Africa and beyond.
+        </p>
+        <div class="hero-actions">
+            <a href="courses.html" class="btn btn-primary">Browse Courses</a>
+            <a href="#about" class="btn btn-ghost">Watch Intro ↓</a>
+        </div>
     </div>
-     <p class="hero-subtitle">
-                Access to Hybrid Trader is included with the membership if you join before 
-                <strong>March 28th 2026</strong>. After this date it is available as a 
-                standalone program for <span class="price">50,000RWF</span>.
-            </p>
+
+    <div class="hero-card-row">
+        <div class="metric-card">
+            <span class="metric-num" data-target="10000">0</span><span class="metric-suffix">+</span>
+            <span class="metric-label">Students</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-num" data-target="95">0</span><span class="metric-suffix">%</span>
+            <span class="metric-label">Satisfaction</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-num" data-target="48">0</span><span class="metric-suffix">+</span>
+            <span class="metric-label">Video Lessons</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-suffix metric-always">24/7</span>
+            <span class="metric-label">Support</span>
+        </div>
+    </div>
 </section>
 
-<!--Countdown Timer-->
-<div id="countdown">
-    <h2>Offer Ends Soon!</h2>
-    <p id="timer"></p>
+<!-- ── COUNTDOWN ─────────────────────────────────────────────── -->
+<div class="countdown-strip" id="countdown-strip">
+    <div class="countdown-inner">
+        <div class="countdown-text">
+            <span class="fire">🔥</span>
+            <strong>Founding Member Offer</strong> — Join before March 28th and unlock lifetime access at no extra cost.
+        </div>
+        <div id="countdown-timer" class="countdown-timer-inline">Loading…</div>
+    </div>
 </div>
 
-<!--Video Section-->
-<section class="video" id="about">
-    <div class="video-container">
-        <h2>About Hybrid Trader</h2>
-        <p>Learn more about our trading education platform.</p>
-        <video controls>
-            <source src="videos/hybrid-trader-intro.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    </div>
-</section>
+<!-- ── ABOUT / VIDEO ──────────────────────────────────────────── -->
+<section class="section video-section" id="about">
+    <div class="container">
+        <div class="section-label">About the Platform</div>
+        <h2 class="section-title">Learn. Practice. Execute.</h2>
+        <p class="section-sub">Watch our platform overview to see how Hybrid Trader is structured and what makes our methodology different.</p>
 
-<!--Stats Section-->
-<section class="stats" id="stats">
-    <div class="stats-container">
-        <h2>Why Choose Hybrid Trader?</h2>
-        <div class="stat-grid">
-            <div class="stat-item">
-                <h3>10,000+</h3>
-                <p>Students Enrolled</p>
-            </div>
-            <div class="stat-item">
-                <h3>95%</h3>
-                <p>Satisfaction Rate</p>
-            </div>
-            <div class="stat-item">
-                <h3>24/7</h3>
-                <p>Support Available</p>
+        <div class="video-wrapper">
+            <video controls poster="">
+                <source data-src="videos/hybrid-trader-intro.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-overlay" id="video-overlay">
+                <button class="play-btn" id="play-btn">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.5"/><path d="M10 8.5l6 3.5-6 3.5V8.5z" fill="currentColor"/></svg>
+                    Play Intro
+                </button>
             </div>
         </div>
     </div>
 </section>
 
-<!--Methodology Section-->
-<section class="methodology" id="methodology">
-    <div class="methodology-container">
-        <h2>Our Methodology</h2>
-        <p>Learn about our unique approach to trading education.</p>
+<!-- ── METHODOLOGY ───────────────────────────────────────────── -->
+<section class="section methodology-section" id="methodology">
+    <div class="container">
+        <div class="section-label">Our Approach</div>
+        <h2 class="section-title">A system built for real results</h2>
+
+        <div class="method-grid">
+            <div class="method-card reveal">
+                <div class="method-icon">📊</div>
+                <h3>Technical Mastery</h3>
+                <p>Learn to read price action, identify key levels, and understand market structure the way institutions do.</p>
+            </div>
+            <div class="method-card reveal">
+                <div class="method-icon">🧠</div>
+                <h3>Trading Psychology</h3>
+                <p>Discipline and risk management separate profitable traders from the rest. We build the mental framework.</p>
+            </div>
+            <div class="method-card reveal">
+                <div class="method-icon">⚡</div>
+                <h3>Live Execution</h3>
+                <p>Recorded live sessions so you can see real trades being taken, analysed, and managed in real time.</p>
+            </div>
+            <div class="method-card reveal">
+                <div class="method-icon">🤝</div>
+                <h3>Community Access</h3>
+                <p>Join a focused group of traders sharing ideas, reviews, and accountability every week.</p>
+            </div>
+        </div>
     </div>
 </section>
 
-<!--CTA Section-->
-<section class="cta" id="cta">
-    <div class="cta-container">
-        <h2>Ready to Start Your Trading Journey?</h2>
-        <p>Join our community of traders today!</p>
-        <a href="#courses" class="btn">Get Started</a>
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<section class="section cta-section" id="contact">
+    <div class="container">
+        <div class="cta-box">
+            <div class="cta-glow"></div>
+            <div class="section-label" style="justify-content:center;">Limited Offer</div>
+            <h2 class="cta-title">Ready to start your trading journey?</h2>
+            <p class="cta-sub">
+                Access to Hybrid Trader is included with membership if you join before
+                <strong>March 28th 2026</strong>. After that, the standalone price is
+                <span class="price-tag">50,000 RWF</span>.
+            </p>
+            <div class="cta-actions">
+                <a href="courses.html" class="btn btn-primary btn-large">Browse Courses</a>
+                <a href="#contact" class="btn btn-ghost">Contact Us</a>
+            </div>
+        </div>
     </div>
 </section>
 
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <span class="logo-mark">HT</span>
+            <span class="logo-text">Hybrid Trader</span>
+        </div>
+        <p class="footer-copy">© <span id="footer-year"></span> Hybrid Trader. All rights reserved.</p>
+        <nav class="footer-links">
+            <a href="#home">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

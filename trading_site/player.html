@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch — Hybrid Trader</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="player-page">
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">HT</span>
+            <span class="logo-text">Hybrid Trader</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html" class="active">Courses</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ── PLAYER LAYOUT ──────────────────────────────────────────── -->
+<div class="player-layout">
+
+    <!-- Main video + info -->
+    <div class="player-main">
+        <div class="video-player-wrap">
+            <video id="main-video" controls>
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="player-info">
+            <div class="player-meta-top">
+                <span class="player-category" id="player-category">—</span>
+                <span class="player-episode" id="player-episode">—</span>
+            </div>
+            <h1 class="player-title" id="player-title">Loading…</h1>
+            <p class="player-desc" id="player-desc"></p>
+
+            <div class="player-nav-btns">
+                <button class="btn btn-ghost btn-sm" id="prev-btn">← Previous</button>
+                <a href="courses.html" class="btn btn-ghost btn-sm">← All Courses</a>
+                <button class="btn btn-primary btn-sm" id="next-btn">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar playlist -->
+    <aside class="player-sidebar">
+        <div class="sidebar-header">
+            <h3 id="sidebar-course-title">Playlist</h3>
+            <span id="sidebar-progress" class="sidebar-progress"></span>
+        </div>
+        <div class="playlist" id="playlist">
+            <!-- Injected by player.js -->
+        </div>
+    </aside>
+
+</div>
+
+<script src="js/player.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

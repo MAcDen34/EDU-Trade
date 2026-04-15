@@ -1,286 +1,192 @@
 // ==========================================
-// HYBRID TRADER - MAIN JAVASCRIPT
+// HYBRID TRADER — MAIN.JS
+// Runs on every page
 // ==========================================
-document.addEventListener('DOMContentLoaded', function() {
 
-    // ==========================================
-    // 1. COUNTDOWN TIMER
-    // ==========================================
-    function initCountdown() {  // ← CHANGED: was updateCountdown
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ── 1. NAVBAR SCROLL BEHAVIOUR ─────────────────────────────
+    (function initNavbar() {
+        const navbar = document.getElementById('navbar');
+        if (!navbar) return;
+
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
+            navbar.classList.toggle('scrolled', current > 40);
+            navbar.classList.toggle('hide', current > lastScroll && current > 120);
+            lastScroll = Math.max(current, 0);
+        }, { passive: true });
+    })();
+
+    // ── 2. MOBILE MENU ─────────────────────────────────────────
+    (function initMobileMenu() {
+        const toggle = document.querySelector('.mobile-menu-toggle');
+        const container = document.querySelector('.nav-container');
+        if (!toggle || !container) return;
+
+        toggle.addEventListener('click', () => {
+            container.classList.toggle('open');
+            const isOpen = container.classList.contains('open');
+            toggle.setAttribute('aria-expanded', isOpen);
+            // Animate hamburger → X
+            const spans = toggle.querySelectorAll('span');
+            if (isOpen) {
+                spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+                spans[1].style.opacity  = '0';
+                spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+            } else {
+                spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+            }
+        });
+
+        // Close on nav link click
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', () => {
+                container.classList.remove('open');
+                toggle.querySelectorAll('span').forEach(s => {
+                    s.style.transform = ''; s.style.opacity = '';
+                });
+            });
+        });
+    })();
+
+    // ── 3. SMOOTH SCROLL ───────────────────────────────────────
+    (function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const id = this.getAttribute('href').slice(1);
+                const target = document.getElementById(id);
+                if (!target) return;
+                e.preventDefault();
+                const offset = (document.querySelector('.navbar')?.offsetHeight || 68) + 16;
+                window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+            });
+        });
+    })();
+
+    // ── 4. COUNTDOWN TIMER ─────────────────────────────────────
+    (function initCountdown() {
+        const el = document.getElementById('countdown-timer');
+        if (!el) return;
+
         const deadline = new Date('March 28, 2026 23:59:59').getTime();
-        const timerElement = document.getElementById('countdown-timer');
 
-        if (!timerElement) return;
+        function pad(n) { return String(n).padStart(2, '0'); }
 
-        function updateTimer() {
-            const now = new Date().getTime();
-            const distance = deadline - now;
-
-            if (distance < 0) {
-                timerElement.innerHTML = 'Offer Expired';
-                timerElement.style.color = '#ef4444';  // ← FIXED: was #ef44444
+        function tick() {
+            const diff = deadline - Date.now();
+            if (diff <= 0) {
+                el.textContent = 'Offer Expired';
+                el.style.color = '#ef4444';
                 return;
             }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            const format = (num) => num.toString().padStart(2, '0');
-            
-            timerElement.innerHTML = `
-                <span class="time-unit">${format(days)}d</span> :
-                <span class="time-unit">${format(hours)}h</span> :
-                <span class="time-unit">${format(minutes)}m</span> :
-                <span class="time-unit">${format(seconds)}s</span>
-            `;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            el.innerHTML =
+                `<span class="time-unit">${pad(d)}d</span> : ` +
+                `<span class="time-unit">${pad(h)}h</span> : ` +
+                `<span class="time-unit">${pad(m)}m</span> : ` +
+                `<span class="time-unit">${pad(s)}s</span>`;
         }
+        tick();
+        setInterval(tick, 1000);
+    })();
 
-        // ← MOVED INSIDE: these were outside the function
-        updateTimer();
-        setInterval(updateTimer, 1000);
-    }  // ← CLOSING BRACE for initCountdown
+    // ── 5. HERO COUNTER ANIMATION ──────────────────────────────
+    (function initCounters() {
+        const counters = document.querySelectorAll('.metric-num[data-target]');
+        if (!counters.length) return;
 
-    // ==========================================
-    // 2. SMOOTH SCROLLING
-    // ==========================================
-    function initSmoothScroll() {  // ← CHANGED: was smoothScroll
-        const navlinks = document.querySelectorAll('.navbar a[href^="#"]');
-
-        navlinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    const navHeight = document.querySelector('.navbar').offsetHeight;
-                    const targetPosition = targetElement.offsetTop - navHeight - 20;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-
-                    closeMobileMenu();  // ← This now works
-                }
-            });
-        });
-    }
-
-    // ==========================================
-    // 3. MOBILE MENU TOGGLE
-    // ==========================================
-    let hamburger;  // ← ADDED: declare in outer scope so closeMobileMenu can access it
-    let navContainer;  // ← ADDED: same here
-
-    function initMobileMenu() {
-        navContainer = document.querySelector('.navbar .nav-container');
-
-        hamburger = document.createElement('button');
-        hamburger.className = 'mobile-menu-toggle';
-        hamburger.innerHTML = '☰';
-        hamburger.setAttribute('aria-label', 'Toggle navigation menu');
-
-        const logo = navContainer.querySelector('h1');
-        logo.after(hamburger);
-
-        hamburger.addEventListener('click', function() {
-            navContainer.classList.toggle('mobile-menu-open');
-            this.innerHTML = navContainer.classList.contains('mobile-menu-open') ? '✖' : '☰';
-        });
-    }
-
-    // ← MOVED OUTSIDE: now it can work from smoothScroll too
-    function closeMobileMenu() {
-        if (navContainer && navContainer.classList.contains('mobile-menu-open')) {
-            navContainer.classList.remove('mobile-menu-open');
-            if (hamburger) hamburger.innerHTML = '☰';
-        }
-    }
-
-    // ==========================================
-    // 4. SCROLL ANIMATIONS
-    // ==========================================
-    function initScrollAnimations() {
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
-                    if (entry.target.classList.contains('stats')) {
-                        animateStats();
-                    }
-                }
-            });
-        }, observerOptions);
-
-        const sections = document.querySelectorAll('section, #countdown');
-        sections.forEach(section => {
-            section.classList.add('animate-on-scroll');
-            observer.observe(section);
-        });
-    }
-
-    // ==========================================
-    // 5. STATS COUNTER ANIMATION
-    // ==========================================
-    let statsAnimated = false;
-    
-    function animateStats() {
-        if (statsAnimated) return;
-        statsAnimated = true;
-        
-        const statItems = document.querySelectorAll('.stat-item h3');
-        
-        statItems.forEach(stat => {
-            const target = parseInt(stat.textContent.replace(/\D/g, ''));
-            const suffix = stat.textContent.replace(/[0-9]/g, '');
-            const duration = 2000;
-            const start = 0;
-            const increment = target / (duration / 16);
-            
-            let current = start;
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    stat.textContent = Math.floor(current) + suffix;
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    stat.textContent = target + suffix;
-                }
+        const run = (el) => {
+            const target = parseInt(el.dataset.target, 10);
+            const duration = 1800;
+            const step = target / (duration / 16);
+            let current = 0;
+            const update = () => {
+                current = Math.min(current + step, target);
+                el.textContent = Math.floor(current).toLocaleString();
+                if (current < target) requestAnimationFrame(update);
             };
-            
-            updateCounter();
-        });
-    }
+            requestAnimationFrame(update);
+        };
 
-    // ==========================================
-    // 6. NAVBAR SCROLL EFFECT
-    // ==========================================
-    function initNavbarScroll() {
-        const navbar = document.querySelector('.navbar');
-        let lastScroll = 0;
-        
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-            
-            if (currentScroll > lastScroll && currentScroll > 100) {
-                navbar.style.transform = 'translateY(-100%)';
-            } else {
-                navbar.style.transform = 'translateY(0)';
-            }
-            
-            lastScroll = currentScroll;
-        });
-    }
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { run(e.target); observer.unobserve(e.target); } });
+        }, { threshold: 0.5 });
 
-    // ==========================================
-    // 7. VIDEO LAZY LOADING & CONTROLS
-    // ==========================================
-    function initVideo() {
+        counters.forEach(c => observer.observe(c));
+    })();
+
+    // ── 6. SCROLL REVEAL ───────────────────────────────────────
+    (function initReveal() {
+        const items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    // Stagger cards in a grid
+                    const delay = (Array.from(items).indexOf(e.target) % 4) * 80;
+                    setTimeout(() => e.target.classList.add('visible'), delay);
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        items.forEach(item => observer.observe(item));
+    })();
+
+    // ── 7. VIDEO PLAY OVERLAY ──────────────────────────────────
+    (function initVideoOverlay() {
+        const overlay = document.getElementById('video-overlay');
+        const playBtn = document.getElementById('play-btn');
+        const video   = document.querySelector('.video-wrapper video');
+        if (!overlay || !video) return;
+
+        const hide = () => overlay.classList.add('hidden');
+
+        playBtn?.addEventListener('click', () => { video.play(); hide(); });
+        video.addEventListener('play', hide);
+        video.addEventListener('click', () => video.paused ? video.play() : video.pause());
+    })();
+
+    // ── 8. VIDEO LAZY LOAD ─────────────────────────────────────
+    (function initVideoLazy() {
         const video = document.querySelector('video');
         if (!video) return;
-        
-        const videoObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const source = video.querySelector('source');
-                    if (source && source.dataset.src) {
-                        source.src = source.dataset.src;
-                        video.load();
-                    }
-                    videoObserver.unobserve(video);
-                }
-            });
-        });
-        
-        // ← MOVED INSIDE: these were outside the function
-        videoObserver.observe(video);
-        
-        video.addEventListener('click', function() {
-            if (this.paused) {
-                this.play();
-            } else {
-                this.pause();
+        const src = video.querySelector('source[data-src]');
+        if (!src) return;
+        const obs = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) {
+                src.src = src.dataset.src;
+                video.load();
+                obs.disconnect();
             }
         });
-    }  // ← CLOSING BRACE for initVideo
+        obs.observe(video);
+    })();
 
-    // ==========================================
-    // 8. FORM VALIDATION
-    // ==========================================
-    function initFormValidation() {
-        const forms = document.querySelectorAll('form');
-        
-        forms.forEach(form => {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const inputs = form.querySelectorAll('input, textarea');
-                let isValid = true;
-                
-                inputs.forEach(input => {
-                    if (input.hasAttribute('required') && !input.value.trim()) {
-                        isValid = false;
-                        input.classList.add('error');
-                    } else {
-                        input.classList.remove('error');
-                    }
-                });
+    // ── 9. COPYRIGHT YEAR ──────────────────────────────────────
+    document.querySelectorAll('#footer-year').forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
 
-                if (isValid) {
-                    console.log('Form submitted successfully!');
-                }
+    // ── 10. FORM VALIDATION ────────────────────────────────────
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            let valid = true;
+            this.querySelectorAll('[required]').forEach(input => {
+                const ok = input.value.trim() !== '';
+                input.classList.toggle('error', !ok);
+                if (!ok) valid = false;
             });
-        }); 
-    }
+            if (valid) console.log('Form valid — wire up your backend here.');
+        });
+    });
 
-    // ==========================================
-    // 9. PERFORMANCE: DEBOUNCE/THROTTLE HELPERS
-    // ==========================================
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-
-    // ==========================================
-    // 10. DYNAMIC COPYRIGHT YEAR
-    // ==========================================
-    function initCopyright() {
-        const year = new Date().getFullYear();
-    }
-    
-    // ==========================================
-    // INITIALIZE ALL MODULES
-    // ==========================================
-    initCountdown();
-    initSmoothScroll();
-    initMobileMenu();
-    initScrollAnimations();
-    initNavbarScroll();
-    initVideo();
-    initFormValidation();
-    initCopyright();
-    
-    console.log('Hybrid Trader initialized successfully');
 });

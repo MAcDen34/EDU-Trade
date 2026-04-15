@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses — Hybrid Trader</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">HT</span>
+            <span class="logo-text">Hybrid Trader</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="courses.html" class="active">Courses</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ── PAGE HEADER ────────────────────────────────────────────── -->
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-header-title">All Courses</h1>
+        <p class="page-header-sub">Structured lessons to take you from beginner to consistent trader.</p>
+    </div>
+</div>
+
+<!-- ── FILTER BAR ─────────────────────────────────────────────── -->
+<div class="filter-bar">
+    <div class="container filter-bar-inner">
+        <div class="filter-tabs" id="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="beginner">Beginner</button>
+            <button class="filter-tab" data-filter="intermediate">Intermediate</button>
+            <button class="filter-tab" data-filter="advanced">Advanced</button>
+            <button class="filter-tab" data-filter="psychology">Psychology</button>
+        </div>
+        <div class="search-wrap">
+            <input type="search" id="course-search" placeholder="Search courses…" class="course-search-input">
+        </div>
+    </div>
+</div>
+
+<!-- ── COURSE GRID ────────────────────────────────────────────── -->
+<main class="courses-main">
+    <div class="container">
+        <div class="courses-grid" id="courses-grid">
+            <!-- Cards injected by JS from the API / fallback data -->
+            <div class="courses-loading" id="courses-loading">
+                <div class="spinner"></div>
+                <p>Loading courses…</p>
+            </div>
+        </div>
+        <p class="no-results hidden" id="no-results">No courses match your search.</p>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <span class="logo-mark">HT</span>
+            <span class="logo-text">Hybrid Trader</span>
+        </div>
+        <p class="footer-copy">© <span id="footer-year"></span> Hybrid Trader. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="js/courses.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
