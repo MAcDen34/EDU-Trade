@@ -47,7 +47,7 @@ async function connectDB() {
         waitForConnections: true,
         connectionLimit:    10,
     });
-    console.log(' Connected to database:', process.env.DB_NAME);
+    console.log('DB NAME:', process.env.DB_NAME);
 }
 
 // ── ROUTES ────────────────────────────────────────────────────
@@ -104,7 +104,8 @@ app.get('/api/courses/:id', async (req, res) => {
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 // Catch-all — serve index.html for any non-API route
-app.get('*', (req, res) => {
+app.use((req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
